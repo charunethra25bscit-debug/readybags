@@ -11,6 +11,7 @@ import 'evacuation_guide_screen.dart';
 import 'family_planner_screen.dart';
 import 'fire_safety_screen.dart';
 import 'flood_safety_screen.dart';
+import 'quiz_screen.dart';
 
 class GuideScreen extends StatelessWidget {
   const GuideScreen({super.key});
@@ -303,6 +304,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.menu_book_outlined),
             label: const Text('Disaster Awareness Hub'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const QuizScreen()),
+              );
+            },
+            icon: const Icon(Icons.quiz_outlined),
+            label: const Text('Take Preparedness Quiz'),
           ),
         ],
       ),

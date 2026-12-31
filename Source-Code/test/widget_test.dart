@@ -16,6 +16,7 @@ import 'package:rainwater_calculator/screens/fire_safety_screen.dart';
 import 'package:rainwater_calculator/screens/flood_safety_screen.dart';
 import 'package:rainwater_calculator/screens/guide_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
+import 'package:rainwater_calculator/screens/quiz_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
 import 'package:rainwater_calculator/screens/shelters_screen.dart';
 
@@ -216,6 +217,20 @@ void main() {
     expect(find.text('City General Hospital'), findsOneWidget);
     expect(find.text('Central Fire Station'), findsOneWidget);
     expect(find.text('North Zone Police Station'), findsOneWidget);
+  });
+
+  testWidgets('QuizScreen displays multiple choice question and updates score on answer', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: QuizScreen()));
+
+    expect(find.text('Preparedness Quiz'), findsOneWidget);
+    expect(find.text('Question 1 of 6'), findsOneWidget);
+    expect(find.text('Score: 0'), findsOneWidget);
+
+    await tester.tap(find.text('Drop, Cover, and Hold On under a sturdy table'));
+    await tester.pump();
+
+    expect(find.text('Score: 1'), findsOneWidget);
+    expect(find.text('Next Question'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
