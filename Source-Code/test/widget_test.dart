@@ -60,6 +60,7 @@ void main() {
     expect(find.text('Wound Care & Bandages'), findsOneWidget);
     expect(find.text('Essential Medicines'), findsOneWidget);
     expect(find.text('Tools & Protection'), findsOneWidget);
+    expect(find.text('Maintaining Your Medical Kit'), findsOneWidget);
     expect(find.text('Open Emergency Bag Checklist'), findsOneWidget);
   });
 

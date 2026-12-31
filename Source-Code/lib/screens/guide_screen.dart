@@ -143,6 +143,19 @@ class GuideScreen extends StatelessWidget {
               'Emergency thermal blanket and a printed first aid instruction card.',
             ],
           ),
+          const SizedBox(height: 12),
+          const _SupplySectionCard(
+            icon: Icons.event_repeat_outlined,
+            accent: AppTheme.safeGreen,
+            title: 'Maintaining Your Medical Kit',
+            bullets: [
+              'Inspect the kit every 6 months and immediately after each use.',
+              'Check expiry dates and replace outdated medicines, wipes, and sterile dressings.',
+              'Restock used supplies promptly and update your prescription dosage list.',
+              'Store in a cool, dry, clearly labeled spot that adults can reach quickly.',
+              'Test thermometer/penlight batteries and keep items sealed in waterproof pouches.',
+            ],
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () {
