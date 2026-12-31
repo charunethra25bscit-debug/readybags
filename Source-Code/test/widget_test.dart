@@ -139,6 +139,9 @@ void main() {
     expect(find.text('Kitchen & Home Prevention'), findsOneWidget);
     expect(find.text('Electrical Fire Prevention'), findsOneWidget);
     expect(find.text('Detection & Preparedness'), findsOneWidget);
+    expect(find.text('Emergency Actions During a Fire'), findsOneWidget);
+    expect(find.text('Immediate Evacuation Steps'), findsOneWidget);
+    expect(find.text('If Trapped or Clothes Catch Fire'), findsOneWidget);
     expect(find.text('Emergency Fire Helpline: 101'), findsOneWidget);
   });
 

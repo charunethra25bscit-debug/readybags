@@ -101,6 +101,39 @@ class FireSafetyScreen extends StatelessWidget {
                 'Keep hallways, staircases, and exit doors clear and unobstructed at all times.',
               ],
             ),
+            const SizedBox(height: 20),
+            Text(
+              'Emergency Actions During a Fire',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Follow these steps immediately if a fire breaks out',
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
+            const _FireInfoCard(
+              icon: Icons.directions_run_outlined,
+              accent: AppTheme.alertRed,
+              title: 'Immediate Evacuation Steps',
+              bullets: [
+                'Raise the alarm immediately, alert everyone nearby, and evacuate without collecting belongings.',
+                'Stay low and crawl under smoke to breathe cleaner air near the floor.',
+                'Feel closed doors with the back of your hand before opening—if hot, use another exit.',
+                'Always use staircases, never elevators, and close doors behind you to slow the fire.',
+              ],
+            ),
+            const SizedBox(height: 12),
+            const _FireInfoCard(
+              icon: Icons.sos_outlined,
+              accent: AppTheme.warningAmber,
+              title: 'If Trapped or Clothes Catch Fire',
+              bullets: [
+                'If clothes catch fire: Stop immediately, Drop to the ground, cover your face, and Roll to smother flames.',
+                'If trapped: Close the door, seal gaps with wet cloths/towels to block smoke, and signal from a window.',
+                'Once outside, move to a safe assembly point and call 101 or 112. Do not re-enter the building.',
+              ],
+            ),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(16),
