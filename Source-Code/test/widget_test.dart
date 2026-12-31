@@ -17,6 +17,7 @@ import 'package:rainwater_calculator/screens/flood_safety_screen.dart';
 import 'package:rainwater_calculator/screens/guide_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
+import 'package:rainwater_calculator/screens/shelters_screen.dart';
 
 void main() {
   testWidgets('Disaster Management homepage renders welcome, navigation, and preparedness info', (tester) async {
@@ -204,6 +205,17 @@ void main() {
     expect(find.text('Emergency Bag Preparation'), findsOneWidget);
     expect(find.text('Safety Updates'), findsOneWidget);
     expect(find.text('Preparedness Activities'), findsOneWidget);
+  });
+
+  testWidgets('SheltersScreen displays interactive emergency facilities map', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: SheltersScreen()));
+
+    expect(find.text('Nearby Emergency Map'), findsOneWidget);
+    expect(find.text('Nearby Emergency Facilities'), findsOneWidget);
+    expect(find.text('Community Relief Center'), findsWidgets);
+    expect(find.text('City General Hospital'), findsOneWidget);
+    expect(find.text('Central Fire Station'), findsOneWidget);
+    expect(find.text('North Zone Police Station'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
