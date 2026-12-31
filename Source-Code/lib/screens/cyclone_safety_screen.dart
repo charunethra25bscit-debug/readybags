@@ -101,6 +101,52 @@ class CycloneSafetyScreen extends StatelessWidget {
                 'Blocked roads and delayed emergency services after landfall.',
               ],
             ),
+            const SizedBox(height: 20),
+            Text(
+              'Before, During & After a Cyclone',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Step-by-step instructions to stay safe through every stage',
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
+            const _CycloneInfoCard(
+              icon: Icons.checklist_outlined,
+              accent: AppTheme.seed,
+              title: 'Before a Cyclone',
+              bullets: [
+                'Monitor official weather forecasts and follow early evacuation orders promptly.',
+                'Secure or move loose outdoor items inside, and board or shutter glass windows.',
+                'Stock a 3-day emergency kit, fill drinking water containers, and charge power banks.',
+                'Keep important documents in a waterproof pouch and fuel vehicles if safe.',
+              ],
+            ),
+            const SizedBox(height: 12),
+            const _CycloneInfoCard(
+              icon: Icons.directions_run_outlined,
+              accent: AppTheme.warningAmber,
+              title: 'During a Cyclone',
+              bullets: [
+                'Stay indoors in the strongest interior room away from windows and glass doors.',
+                'Turn off gas lines and unplug non-essential electrical appliances.',
+                'Listen to a battery-powered radio for official updates and alerts.',
+                'Do NOT go outside during the calm eye of the storm—winds can return suddenly.',
+              ],
+            ),
+            const SizedBox(height: 12),
+            const _CycloneInfoCard(
+              icon: Icons.cleaning_services_outlined,
+              accent: AppTheme.safeGreen,
+              title: 'After a Cyclone',
+              bullets: [
+                'Wait for official all-clear announcements before leaving your shelter or home.',
+                'Stay away from downed power lines, damaged buildings, and floodwaters.',
+                'Wear sturdy shoes and gloves when clearing debris; document damage for insurance.',
+                'Use boiled or bottled water until local drinking water is declared safe.',
+              ],
+            ),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(16),

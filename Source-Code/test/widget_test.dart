@@ -125,6 +125,9 @@ void main() {
     expect(find.text('Cyclone Warnings & Signs'), findsOneWidget);
     expect(find.text('Preparation Methods'), findsOneWidget);
     expect(find.text('Possible Risks & Hazards'), findsOneWidget);
+    expect(find.text('Before a Cyclone'), findsOneWidget);
+    expect(find.text('During a Cyclone'), findsOneWidget);
+    expect(find.text('After a Cyclone'), findsOneWidget);
     expect(find.text('Stay Indoors & Away from Windows'), findsOneWidget);
   });
 
