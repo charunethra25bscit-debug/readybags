@@ -157,6 +157,45 @@ class GuideScreen extends StatelessWidget {
               'Test thermometer/penlight batteries and keep items sealed in waterproof pouches.',
             ],
           ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              const Icon(Icons.checkroom_outlined, color: Color(0xFF00796B)),
+              const SizedBox(width: 8),
+              Text(
+                'Clothing & Personal Hygiene',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Extra clothes, blankets, soap, masks, and sanitation essentials',
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          const _SupplySectionCard(
+            icon: Icons.checkroom,
+            accent: Color(0xFF00796B),
+            title: 'Extra Clothes & Blankets',
+            bullets: [
+              'Pack a complete change of weather-appropriate clothing per person (shirts, pants, undergarments, and socks).',
+              'Include sturdy closed-toe shoes, a waterproof raincoat or poncho, and a warm hat.',
+              'Add sleeping bags, warm blankets, or compact emergency thermal blankets for shelter stays.',
+            ],
+          ),
+          const SizedBox(height: 12),
+          const _SupplySectionCard(
+            icon: Icons.clean_hands_outlined,
+            accent: Color(0xFF0288D1),
+            title: 'Personal Hygiene & Sanitation',
+            bullets: [
+              'Soap (bar or liquid), alcohol-based hand sanitizer, and wet wipes for clean hands.',
+              'Face masks (N95 or surgical) to guard against dust, smoke, and infections.',
+              'Toothbrush, toothpaste, compact towel, feminine hygiene products, and tissues.',
+              'Toilet paper, heavy-duty garbage bags, and disinfectant wipes for sanitation.',
+            ],
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () {

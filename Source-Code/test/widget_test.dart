@@ -62,6 +62,9 @@ void main() {
     expect(find.text('Essential Medicines'), findsOneWidget);
     expect(find.text('Tools & Protection'), findsOneWidget);
     expect(find.text('Maintaining Your Medical Kit'), findsOneWidget);
+    expect(find.text('Clothing & Personal Hygiene'), findsOneWidget);
+    expect(find.text('Extra Clothes & Blankets'), findsOneWidget);
+    expect(find.text('Personal Hygiene & Sanitation'), findsOneWidget);
     expect(find.text('Open Emergency Bag Checklist'), findsOneWidget);
     expect(find.text('Open Important Documents Checklist'), findsOneWidget);
   });

@@ -11,3 +11,7 @@ git_commit_-m[RSHIFT]'[LEFT]_[RIGHT]complete_[BACKSPACE]d_prompt_7[RSHIFT]'
 git_push_origin_main
 create_instruction_[BACKSPACE]s_for_maintaining_an_emergency_medical_kit
 git_add_.
+git_commit_-m_[RSHIFT]'completed_prompt_8[RSHIFT]'
+git_push_origin_main
+prompt_9[RSHIFT];_addd[BACKSPACE]_an_important_documents_es[BACKSPACE][BACKSPACE]section_where_users_can_maintain_a_checklists[BACKSPACE]_of_identity_cards,insurac[BACKSPACE]nce_papers,and_medical_records
+git_add_.prompt_10[RSHIFT];_[BACKSPACE]creaet[BACKSPACE][BACKSPACE]te_a_clothing_and_personal_hugiene[BACKSPACE][BACKSPACE]yg
