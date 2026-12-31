@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/screens/admin_dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/alerts_screen.dart';
 import 'package:rainwater_calculator/screens/cyclone_safety_screen.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
@@ -231,6 +232,17 @@ void main() {
 
     expect(find.text('Score: 1'), findsOneWidget);
     expect(find.text('Next Question'), findsOneWidget);
+  });
+
+  testWidgets('AdminDashboardScreen displays management tabs and summary stats', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: AdminDashboardScreen()));
+
+    expect(find.text('Admin Dashboard'), findsOneWidget);
+    expect(find.text('Disasters'), findsWidgets);
+    expect(find.text('Guidelines'), findsWidgets);
+    expect(find.text('Alerts'), findsWidgets);
+    expect(find.text('Users'), findsWidgets);
+    expect(find.text('Add Entry'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {

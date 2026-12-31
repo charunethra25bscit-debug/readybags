@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'admin_dashboard_screen.dart';
 import 'emergency_bag_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
@@ -444,6 +445,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Navigator.of(sheetContext).pop();
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const RegisterScreen()),
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.admin_panel_settings_outlined),
+                  title: const Text('Admin Dashboard'),
+                  subtitle: const Text('Manage disasters, guidelines, alerts & users'),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const AdminDashboardScreen()),
                     );
                   },
                 ),
