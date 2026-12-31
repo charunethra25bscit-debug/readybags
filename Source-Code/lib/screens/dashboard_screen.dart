@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'emergency_bag_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 
@@ -147,12 +148,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   'Checklist Progress',
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
                 ),
-                Text(
-                  '$completedCount of $totalCount done',
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: statusColor,
-                    fontWeight: FontWeight.w700,
-                  ),
+                TextButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const EmergencyBagScreen()),
+                    );
+                  },
+                  icon: const Icon(Icons.backpack_outlined, size: 18),
+                  label: Text('Emergency Bag ($completedCount/$totalCount)'),
                 ),
               ],
             ),

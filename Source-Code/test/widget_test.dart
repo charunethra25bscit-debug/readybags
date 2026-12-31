@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
+import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
 
@@ -31,8 +32,20 @@ void main() {
     expect(find.text('Quick Access'), findsOneWidget);
     expect(find.text('Checklist Progress'), findsOneWidget);
     expect(find.text('Emergency Preparedness Info'), findsOneWidget);
-    expect(find.text('3 of 6 done'), findsOneWidget);
+    expect(find.text('Emergency Bag (3/6)'), findsOneWidget);
     expect(find.text('50%'), findsOneWidget);
+  });
+
+  testWidgets('EmergencyBagScreen displays essential items and tracks packing progress', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: EmergencyBagScreen()));
+
+    expect(find.text('Emergency Bag Checklist'), findsOneWidget);
+    expect(find.text('Drinking Water'), findsOneWidget);
+    expect(find.text('Non-Perishable Food'), findsOneWidget);
+    expect(find.text('Extra Clothes & Rain Gear'), findsOneWidget);
+    expect(find.text('Medicines & First Aid Kit'), findsOneWidget);
+    expect(find.text('Flashlight & Spare Batteries'), findsOneWidget);
+    expect(find.text('3 of 8 essential items packed and ready.'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
