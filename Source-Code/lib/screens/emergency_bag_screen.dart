@@ -30,17 +30,36 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
     _loadSavedChecklist();
   }
 
-  Future<void> _loadSavedChecklist() async {
+  Future<void> _loadSavedChecklist({bool showFeedback = false}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final savedNames = prefs.getStringList(_prefsKey);
-      if (savedNames == null || !mounted) return;
+      if (savedNames == null) {
+        if (showFeedback && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('No saved checklist found yet.'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        return;
+      }
+      if (!mounted) return;
       final savedSet = savedNames.toSet();
       setState(() {
         for (var i = 0; i < _items.length; i++) {
           _items[i] = _items[i].copyWith(packed: savedSet.contains(_items[i].name));
         }
       });
+      if (showFeedback) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Retrieved saved checklist (${savedNames.length} selected).'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     } catch (_) {
       // Ignore storage errors in restricted environments/tests.
     }
@@ -253,10 +272,49 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
             onPressed: _saveChecklist,
             icon: const Icon(Icons.save_outlined),
           ),
-          IconButton(
-            tooltip: 'Reset checklist',
-            onPressed: _resetAll,
-            icon: const Icon(Icons.refresh),
+          PopupMenuButton<String>(
+            tooltip: 'Manage saved checklist',
+            onSelected: (value) {
+              if (value == 'retrieve') {
+                _loadSavedChecklist(showFeedback: true);
+              } else if (value == 'save') {
+                _saveChecklist();
+              } else if (value == 'reset') {
+                _resetAll();
+              }
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: 'retrieve',
+                child: Row(
+                  children: [
+                    Icon(Icons.cloud_download_outlined, size: 18),
+                    SizedBox(width: 8),
+                    Text('Retrieve Saved'),
+                  ],
+                ),
+              ),
+              PopupMenuItem(
+                value: 'save',
+                child: Row(
+                  children: [
+                    Icon(Icons.save_outlined, size: 18),
+                    SizedBox(width: 8),
+                    Text('Update Saved'),
+                  ],
+                ),
+              ),
+              PopupMenuItem(
+                value: 'reset',
+                child: Row(
+                  children: [
+                    Icon(Icons.refresh, size: 18),
+                    SizedBox(width: 8),
+                    Text('Reset All'),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
