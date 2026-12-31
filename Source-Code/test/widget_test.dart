@@ -169,6 +169,8 @@ void main() {
     expect(find.text('City General Hospital'), findsOneWidget);
     expect(find.text('Primary Family Contact'), findsOneWidget);
     expect(find.text('Add Contact'), findsOneWidget);
+    expect(find.byIcon(Icons.edit_outlined), findsWidgets);
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
