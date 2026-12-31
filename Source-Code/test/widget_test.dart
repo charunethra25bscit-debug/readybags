@@ -7,6 +7,7 @@ import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/earthquake_safety_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
+import 'package:rainwater_calculator/screens/emergency_contacts_screen.dart';
 import 'package:rainwater_calculator/screens/evacuation_guide_screen.dart';
 import 'package:rainwater_calculator/screens/family_planner_screen.dart';
 import 'package:rainwater_calculator/screens/fire_safety_screen.dart';
@@ -157,6 +158,17 @@ void main() {
     expect(find.text('Primary Safe Meeting Point'), findsOneWidget);
     expect(find.text('Emergency Travel Arrangement'), findsOneWidget);
     expect(find.text('Leave Early, Follow Official Routes'), findsOneWidget);
+  });
+
+  testWidgets('EmergencyContactsScreen displays family, hospital, and emergency service numbers', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: EmergencyContactsScreen()));
+
+    expect(find.text('Emergency Contacts'), findsOneWidget);
+    expect(find.text('National Emergency'), findsOneWidget);
+    expect(find.text('112'), findsOneWidget);
+    expect(find.text('City General Hospital'), findsOneWidget);
+    expect(find.text('Primary Family Contact'), findsOneWidget);
+    expect(find.text('Add Contact'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
