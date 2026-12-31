@@ -24,6 +24,7 @@ void main() {
 
     expect(find.text('SafeGuard'), findsOneWidget);
     expect(find.text('Welcome to SafeGuard'), findsOneWidget);
+    expect(find.text('Nearby Emergency Notifications'), findsOneWidget);
     expect(find.text('Quick Navigation'), findsOneWidget);
     expect(find.text('Emergency Preparedness'), findsOneWidget);
     expect(find.text('Hazard Action Cards'), findsOneWidget);

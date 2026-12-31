@@ -151,7 +151,9 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildHeader(context, colors),
           const SizedBox(height: 18),
           _buildWelcomeHero(context, colors),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
+          _buildNearbyAlertPreview(context, colors),
+          const SizedBox(height: 20),
           _SectionTitle(
             title: 'Quick Navigation',
             subtitle: 'Jump directly to essential tools',
@@ -256,6 +258,59 @@ class _HomeScreenState extends State<HomeScreen> {
           label: const Text('SOS', style: TextStyle(fontWeight: FontWeight.w700)),
         ),
       ],
+    );
+  }
+
+  Widget _buildNearbyAlertPreview(BuildContext context, ColorScheme colors) {
+    return Card(
+      color: AppTheme.warningAmber.withValues(alpha: 0.12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => widget.onNavigate(2),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppTheme.warningAmber.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.notifications_active_outlined,
+                  color: AppTheme.warningAmber,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Nearby Emergency Notifications',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Heavy Rainfall Advisory (3.2 km) • High-Wind Watch (12 km)',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () => widget.onNavigate(2),
+                child: const Text('View All'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
