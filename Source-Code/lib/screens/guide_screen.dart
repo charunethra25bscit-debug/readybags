@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import 'cyclone_safety_screen.dart';
+import 'disaster_awareness_screen.dart';
 import 'documents_screen.dart';
 import 'earthquake_safety_screen.dart';
 import 'emergency_bag_screen.dart';
@@ -292,6 +293,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.contact_phone_outlined),
             label: const Text('Emergency Contacts'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const DisasterAwarenessScreen()),
+              );
+            },
+            icon: const Icon(Icons.menu_book_outlined),
+            label: const Text('Disaster Awareness Hub'),
           ),
         ],
       ),

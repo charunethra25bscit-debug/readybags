@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/screens/cyclone_safety_screen.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
+import 'package:rainwater_calculator/screens/disaster_awareness_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/earthquake_safety_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
@@ -171,6 +172,18 @@ void main() {
     expect(find.text('Add Contact'), findsOneWidget);
     expect(find.byIcon(Icons.edit_outlined), findsWidgets);
     expect(find.byIcon(Icons.delete_outline), findsOneWidget);
+  });
+
+  testWidgets('DisasterAwarenessScreen displays natural disasters and community effects', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: DisasterAwarenessScreen()));
+
+    expect(find.text('Disaster Awareness'), findsOneWidget);
+    expect(find.text('Floods'), findsOneWidget);
+    expect(find.text('Earthquakes'), findsOneWidget);
+    expect(find.text('Cyclones & Severe Storms'), findsOneWidget);
+    expect(find.text('Wildfires & Urban Fires'), findsOneWidget);
+    expect(find.text('Heatwaves'), findsOneWidget);
+    expect(find.text('Landslides'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
