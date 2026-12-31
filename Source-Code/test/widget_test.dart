@@ -153,6 +153,9 @@ void main() {
     expect(find.text('1. Prepare Before Leaving'), findsOneWidget);
     expect(find.text('2. Choose a Safe Route'), findsOneWidget);
     expect(find.text('3. Travel Safely & Check In'), findsOneWidget);
+    expect(find.text('Evacuation Planning'), findsOneWidget);
+    expect(find.text('Primary Safe Meeting Point'), findsOneWidget);
+    expect(find.text('Emergency Travel Arrangement'), findsOneWidget);
     expect(find.text('Leave Early, Follow Official Routes'), findsOneWidget);
   });
 

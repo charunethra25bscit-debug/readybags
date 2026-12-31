@@ -2,8 +2,45 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
-class EvacuationGuideScreen extends StatelessWidget {
+class EvacuationGuideScreen extends StatefulWidget {
   const EvacuationGuideScreen({super.key});
+
+  @override
+  State<EvacuationGuideScreen> createState() => _EvacuationGuideScreenState();
+}
+
+class _EvacuationGuideScreenState extends State<EvacuationGuideScreen> {
+  final _primaryMeetingController = TextEditingController();
+  final _backupMeetingController = TextEditingController();
+  final _contactController = TextEditingController();
+
+  String _travelMode = 'Personal Vehicle';
+  bool _planSaved = false;
+
+  static const List<String> _travelModes = [
+    'Personal Vehicle',
+    'Public Transit',
+    'Carpool with Neighbor',
+    'Walking Route',
+  ];
+
+  @override
+  void dispose() {
+    _primaryMeetingController.dispose();
+    _backupMeetingController.dispose();
+    _contactController.dispose();
+    super.dispose();
+  }
+
+  void _savePlan() {
+    setState(() => _planSaved = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Evacuation plan saved for your household.'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +137,80 @@ class EvacuationGuideScreen extends StatelessWidget {
                 'Bring pets on a leash or in a carrier if allowed at the shelter.',
                 'Send a brief SMS to your out-of-area family contact once you arrive safely.',
               ],
+            ),
+            const SizedBox(height: 22),
+            Text(
+              'Evacuation Planning',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Identify safe meeting points and emergency travel arrangements',
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 10),
+            Card(
+              color: colors.surface,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _primaryMeetingController,
+                      decoration: const InputDecoration(
+                        labelText: 'Primary Safe Meeting Point',
+                        hintText: 'e.g., Community Hall / Central Park',
+                        prefixIcon: Icon(Icons.place_outlined),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _backupMeetingController,
+                      decoration: const InputDecoration(
+                        labelText: 'Backup Meeting Point',
+                        hintText: 'Outside your immediate neighborhood',
+                        prefixIcon: Icon(Icons.flag_outlined),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      initialValue: _travelMode,
+                      decoration: const InputDecoration(
+                        labelText: 'Emergency Travel Arrangement',
+                        prefixIcon: Icon(Icons.directions_car_outlined),
+                        border: OutlineInputBorder(),
+                      ),
+                      items: _travelModes
+                          .map((mode) => DropdownMenuItem(value: mode, child: Text(mode)))
+                          .toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() => _travelMode = value);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _contactController,
+                      decoration: const InputDecoration(
+                        labelText: 'Out-of-Area Family Contact',
+                        hintText: 'Name & phone number',
+                        prefixIcon: Icon(Icons.contact_phone_outlined),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FilledButton.icon(
+                      onPressed: _savePlan,
+                      icon: const Icon(Icons.save_outlined),
+                      label: Text(_planSaved ? 'Update Evacuation Plan' : 'Save Evacuation Plan'),
+                    ),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             Container(
