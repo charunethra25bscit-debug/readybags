@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import 'documents_screen.dart';
 import 'emergency_bag_screen.dart';
+import 'family_planner_screen.dart';
 
 class GuideScreen extends StatelessWidget {
   const GuideScreen({super.key});
@@ -215,6 +216,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.description_outlined),
             label: const Text('Open Important Documents Checklist'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const FamilyPlannerScreen()),
+              );
+            },
+            icon: const Icon(Icons.family_restroom_outlined),
+            label: const Text('Open Family Bag Planner'),
           ),
         ],
       ),

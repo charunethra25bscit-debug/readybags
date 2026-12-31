@@ -5,6 +5,7 @@ import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
+import 'package:rainwater_calculator/screens/family_planner_screen.dart';
 import 'package:rainwater_calculator/screens/guide_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
@@ -77,6 +78,16 @@ void main() {
     expect(find.text('Government Photo ID'), findsOneWidget);
     expect(find.text('Health Insurance Policy'), findsOneWidget);
     expect(find.text('Prescriptions & Allergy List'), findsOneWidget);
+  });
+
+  testWidgets('FamilyPlannerScreen calculates 3-day water and food supplies', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: FamilyPlannerScreen()));
+
+    expect(find.text('Family Bag Planner'), findsOneWidget);
+    expect(find.text('3-Day Household Estimate'), findsOneWidget);
+    expect(find.text('36L'), findsOneWidget);
+    expect(find.text('27'), findsOneWidget);
+    expect(find.text("Children's Needs (1)"), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
