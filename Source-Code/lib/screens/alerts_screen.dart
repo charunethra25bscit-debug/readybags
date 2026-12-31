@@ -13,6 +13,10 @@ class _AlertsScreenState extends State<AlertsScreen> {
   static const List<String> _filters = ['All', 'Warnings', 'Advisories', 'Announcements'];
   String _selectedFilter = 'All';
 
+  bool _bagReminderEnabled = true;
+  bool _safetyUpdatesEnabled = true;
+  bool _drillReminderEnabled = false;
+
   final List<_AlertNotification> _notifications = [
     _AlertNotification(
       title: 'Heavy Rainfall Advisory',
@@ -227,6 +231,56 @@ class _AlertsScreenState extends State<AlertsScreen> {
                 ),
               );
             }),
+            const SizedBox(height: 20),
+            Text(
+              'Notification Reminders',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Schedule alerts for kit checks, safety updates, and drills',
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 10),
+            Card(
+              color: colors.surface,
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    secondary: const Icon(Icons.backpack_outlined),
+                    title: const Text(
+                      'Emergency Bag Preparation',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('Monthly reminder to check food, water & medicines'),
+                    value: _bagReminderEnabled,
+                    onChanged: (value) => setState(() => _bagReminderEnabled = value),
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.security_outlined),
+                    title: const Text(
+                      'Safety Updates',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('Alerts for new warnings and official advisories'),
+                    value: _safetyUpdatesEnabled,
+                    onChanged: (value) => setState(() => _safetyUpdatesEnabled = value),
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.event_repeat_outlined),
+                    title: const Text(
+                      'Preparedness Activities',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('Reminders for family drills & evacuation plan reviews'),
+                    value: _drillReminderEnabled,
+                    onChanged: (value) => setState(() => _drillReminderEnabled = value),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

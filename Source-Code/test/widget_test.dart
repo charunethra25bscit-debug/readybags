@@ -199,6 +199,10 @@ void main() {
     expect(find.text('High-Wind Watch'), findsOneWidget);
     expect(find.text('Community Cyclone Drill'), findsOneWidget);
     expect(find.text('Safe Drinking Water Notice'), findsOneWidget);
+    expect(find.text('Notification Reminders'), findsOneWidget);
+    expect(find.text('Emergency Bag Preparation'), findsOneWidget);
+    expect(find.text('Safety Updates'), findsOneWidget);
+    expect(find.text('Preparedness Activities'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
