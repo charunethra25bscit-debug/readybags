@@ -83,11 +83,13 @@ class _QuizScreenState extends State<QuizScreen> {
   int _score = 0;
   int? _selectedOption;
   bool _finished = false;
+  late List<int?> _selectedAnswers = List<int?>.filled(_questions.length, null);
 
   void _selectOption(int index) {
     if (_selectedOption != null) return;
     setState(() {
       _selectedOption = index;
+      _selectedAnswers[_currentIndex] = index;
       if (index == _questions[_currentIndex].correctIndex) {
         _score++;
       }
@@ -111,6 +113,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _score = 0;
       _selectedOption = null;
       _finished = false;
+      _selectedAnswers = List<int?>.filled(_questions.length, null);
     });
   }
 
@@ -272,15 +275,14 @@ class _QuizScreenState extends State<QuizScreen> {
             ? 'Good effort! Review the safety guides to boost your score.'
             : 'Keep learning! Revisit the preparedness guides and try again.';
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Card(
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      children: [
+        Card(
           color: colors.surface,
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(Icons.emoji_events, size: 56, color: AppTheme.warningAmber),
                 const SizedBox(height: 12),
@@ -302,7 +304,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 18),
                 FilledButton.icon(
                   onPressed: _restartQuiz,
                   icon: const Icon(Icons.refresh),
@@ -312,7 +314,78 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           ),
         ),
-      ),
+        const SizedBox(height: 20),
+        Text(
+          'Answer Review & Explanations',
+          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 10),
+        ...List.generate(_questions.length, (i) {
+          final q = _questions[i];
+          final userAnswer = _selectedAnswers[i];
+          final isRight = userAnswer == q.correctIndex;
+          final accent = isRight ? AppTheme.safeGreen : AppTheme.alertRed;
+
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Card(
+              color: colors.surface,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          isRight ? Icons.check_circle : Icons.cancel,
+                          color: accent,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Q${i + 1}. ${q.question}',
+                            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    if (!isRight && userAnswer != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(
+                          'Your answer: ${q.options[userAnswer]}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: AppTheme.alertRed,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    Text(
+                      'Correct answer: ${q.options[q.correctIndex]}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppTheme.safeGreen,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Explanation: ${q.explanation}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }),
+      ],
     );
   }
 }
