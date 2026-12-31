@@ -184,6 +184,10 @@ void main() {
     expect(find.text('Wildfires & Urban Fires'), findsOneWidget);
     expect(find.text('Heatwaves'), findsOneWidget);
     expect(find.text('Landslides'), findsOneWidget);
+    expect(find.text('Educational Safety Tips & Prevention'), findsOneWidget);
+    expect(find.text('Stay Informed Early'), findsOneWidget);
+    expect(find.text('Strengthen Your Home'), findsOneWidget);
+    expect(find.text('Practice Your Family Plan'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
