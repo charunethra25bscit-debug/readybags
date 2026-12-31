@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/alerts_screen.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/shelters_screen.dart';
@@ -26,6 +27,7 @@ class _DisasterManagementAppState extends State<DisasterManagementApp> {
   Widget build(BuildContext context) {
     final destinations = <Widget>[
       HomeScreen(onNavigate: _selectTab),
+      DashboardScreen(onNavigate: _selectTab),
       const AlertsScreen(),
       const SheltersScreen(),
       const GuideScreen(),
@@ -47,6 +49,11 @@ class _DisasterManagementAppState extends State<DisasterManagementApp> {
               icon: Icon(Icons.home_outlined),
               selectedIcon: Icon(Icons.home),
               label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.dashboard_outlined),
+              selectedIcon: Icon(Icons.dashboard),
+              label: 'Dashboard',
             ),
             NavigationDestination(
               icon: Icon(Icons.warning_amber_outlined),

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
 
@@ -16,9 +17,22 @@ void main() {
     expect(find.text('Hazard Action Cards'), findsOneWidget);
 
     expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Dashboard'), findsOneWidget);
     expect(find.text('Alerts'), findsOneWidget);
     expect(find.text('Shelters'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);
+  });
+
+  testWidgets('DashboardScreen displays readiness progress, checklist, and quick access', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DashboardScreen(onNavigate: (_) {})));
+
+    expect(find.text('Preparedness Dashboard'), findsOneWidget);
+    expect(find.text('Emergency Readiness'), findsOneWidget);
+    expect(find.text('Quick Access'), findsOneWidget);
+    expect(find.text('Checklist Progress'), findsOneWidget);
+    expect(find.text('Emergency Preparedness Info'), findsOneWidget);
+    expect(find.text('3 of 6 done'), findsOneWidget);
+    expect(find.text('50%'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {

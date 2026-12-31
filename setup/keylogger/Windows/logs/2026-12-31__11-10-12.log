@@ -6,3 +6,7 @@ git_commit_-m_[RSHIFT]'completed_prompt_1[RSHIFT]'
 git_push
 prompt_2[RSHIFT];[LSHIFT]Create[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][LSHIFT]Design_a_user_registration_page_with_name,email,phone_number,password,and_confirm_password
 git_add_.
+git_commit_-m[RSHIFT]'[LEFT]_[RIGHT]completed_prompt_2[RSHIFT]'
+git_push_origin_main
+prompt_3[LSHIFT]'[BACKSPACE][RSHIFT];_[BACKSPACE][LSHIFT]Create_a_login_page_thar[BACKSPACE]t_allows_registered_users_to_securely_as[BACKSPACE]ccess_theiraccounts_usingg_email_and_password[UP][RIGHT][RIGHT][RIGHT]_[BACKSPACE]
+git_add_.

@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
             title: 'Emergency Preparedness',
             subtitle: '72-hour survival kit ($readyCount of ${_kitItems.length} ready)',
             trailing: TextButton(
-              onPressed: () => widget.onNavigate(3),
+              onPressed: () => widget.onNavigate(4),
               child: const Text('Full Guide'),
             ),
           ),
@@ -180,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.only(bottom: 10),
               child: _HazardCard(
                 guide: guide,
-                onTap: () => widget.onNavigate(3),
+                onTap: () => widget.onNavigate(4),
               ),
             ),
           ),
@@ -331,7 +331,7 @@ class _HomeScreenState extends State<HomeScreen> {
             runSpacing: 10,
             children: [
               FilledButton.icon(
-                onPressed: () => widget.onNavigate(1),
+                onPressed: () => widget.onNavigate(2),
                 style: FilledButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: colors.primary,
@@ -340,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 label: const Text('View Alerts'),
               ),
               OutlinedButton.icon(
-                onPressed: () => widget.onNavigate(3),
+                onPressed: () => widget.onNavigate(4),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Colors.white,
                   side: BorderSide(color: Colors.white.withValues(alpha: 0.55)),
@@ -362,21 +362,21 @@ class _HomeScreenState extends State<HomeScreen> {
         subtitle: 'Live warnings & advisories',
         icon: Icons.notifications_active_outlined,
         accent: AppTheme.warningAmber,
-        onTap: () => widget.onNavigate(1),
+        onTap: () => widget.onNavigate(2),
       ),
       _NavLinkData(
         title: 'Safe Shelters',
         subtitle: 'Nearby relief centers',
         icon: Icons.location_on_outlined,
         accent: AppTheme.safeGreen,
-        onTap: () => widget.onNavigate(2),
+        onTap: () => widget.onNavigate(3),
       ),
       _NavLinkData(
         title: 'Safety Guide',
         subtitle: 'Step-by-step checklists',
         icon: Icons.health_and_safety_outlined,
         accent: colors.primary,
-        onTap: () => widget.onNavigate(3),
+        onTap: () => widget.onNavigate(4),
       ),
       _NavLinkData(
         title: 'Helplines',
