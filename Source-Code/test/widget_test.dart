@@ -8,6 +8,7 @@ import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/earthquake_safety_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
 import 'package:rainwater_calculator/screens/family_planner_screen.dart';
+import 'package:rainwater_calculator/screens/fire_safety_screen.dart';
 import 'package:rainwater_calculator/screens/flood_safety_screen.dart';
 import 'package:rainwater_calculator/screens/guide_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
@@ -129,6 +130,16 @@ void main() {
     expect(find.text('During a Cyclone'), findsOneWidget);
     expect(find.text('After a Cyclone'), findsOneWidget);
     expect(find.text('Stay Indoors & Away from Windows'), findsOneWidget);
+  });
+
+  testWidgets('FireSafetyScreen displays fire prevention methods', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: FireSafetyScreen()));
+
+    expect(find.text('Fire Safety'), findsOneWidget);
+    expect(find.text('Kitchen & Home Prevention'), findsOneWidget);
+    expect(find.text('Electrical Fire Prevention'), findsOneWidget);
+    expect(find.text('Detection & Preparedness'), findsOneWidget);
+    expect(find.text('Emergency Fire Helpline: 101'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {

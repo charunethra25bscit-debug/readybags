@@ -6,6 +6,7 @@ import 'documents_screen.dart';
 import 'earthquake_safety_screen.dart';
 import 'emergency_bag_screen.dart';
 import 'family_planner_screen.dart';
+import 'fire_safety_screen.dart';
 import 'flood_safety_screen.dart';
 
 class GuideScreen extends StatelessWidget {
@@ -259,6 +260,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.cyclone),
             label: const Text('Cyclone Safety Information'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const FireSafetyScreen()),
+              );
+            },
+            icon: const Icon(Icons.local_fire_department_outlined),
+            label: const Text('Fire Safety Information'),
           ),
         ],
       ),
