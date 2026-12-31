@@ -49,13 +49,17 @@ void main() {
     expect(find.text('3 of 8 essential items packed and ready.'), findsOneWidget);
   });
 
-  testWidgets('GuideScreen displays food and drinking water essential supplies section', (tester) async {
+  testWidgets('GuideScreen displays food, water, and first aid kit sections', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: GuideScreen()));
 
     expect(find.text('Food & Drinking Water'), findsOneWidget);
     expect(find.text('Drinking Water Essentials'), findsOneWidget);
     expect(find.text('Emergency Food Supplies'), findsOneWidget);
     expect(find.text('Storage & Safety Tips'), findsOneWidget);
+    expect(find.text('First Aid Kit'), findsOneWidget);
+    expect(find.text('Wound Care & Bandages'), findsOneWidget);
+    expect(find.text('Essential Medicines'), findsOneWidget);
+    expect(find.text('Tools & Protection'), findsOneWidget);
     expect(find.text('Open Emergency Bag Checklist'), findsOneWidget);
   });
 

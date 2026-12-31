@@ -94,6 +94,55 @@ class GuideScreen extends StatelessWidget {
               'During power outages, consume perishable items first, then shelf-stable rations.',
             ],
           ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              const Icon(Icons.medical_services_outlined, color: AppTheme.alertRed),
+              const SizedBox(width: 8),
+              Text(
+                'First Aid Kit',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Basic medical supplies to treat minor injuries during emergencies',
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          const _SupplySectionCard(
+            icon: Icons.healing_outlined,
+            accent: AppTheme.alertRed,
+            title: 'Wound Care & Bandages',
+            bullets: [
+              'Assorted sterile adhesive bandages, gauze pads, and medical tape.',
+              'Elastic crepe bandage for sprains, strains, and compression.',
+              'Antiseptic wipes, antiseptic cream/solution, and sterile saline rinse.',
+            ],
+          ),
+          const SizedBox(height: 12),
+          const _SupplySectionCard(
+            icon: Icons.medication_outlined,
+            accent: AppTheme.seed,
+            title: 'Essential Medicines',
+            bullets: [
+              'At least a 7-day reserve of personal prescription medications with a dosage list.',
+              'Over-the-counter pain relievers, fever reducers, antihistamines, and oral rehydration salts (ORS).',
+              'Burn gel/dressing, anti-itch cream, and anti-diarrheal medicine.',
+            ],
+          ),
+          const SizedBox(height: 12),
+          const _SupplySectionCard(
+            icon: Icons.medical_information_outlined,
+            accent: Color(0xFF5E35B1),
+            title: 'Tools & Protection',
+            bullets: [
+              'Disposable nitrile gloves, face masks, and alcohol-based hand sanitizer.',
+              'Blunt-tip scissors, tweezers, safety pins, and a digital thermometer.',
+              'Emergency thermal blanket and a printed first aid instruction card.',
+            ],
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () {
