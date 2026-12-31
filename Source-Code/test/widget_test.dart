@@ -7,6 +7,7 @@ import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/earthquake_safety_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
+import 'package:rainwater_calculator/screens/evacuation_guide_screen.dart';
 import 'package:rainwater_calculator/screens/family_planner_screen.dart';
 import 'package:rainwater_calculator/screens/fire_safety_screen.dart';
 import 'package:rainwater_calculator/screens/flood_safety_screen.dart';
@@ -143,6 +144,16 @@ void main() {
     expect(find.text('Immediate Evacuation Steps'), findsOneWidget);
     expect(find.text('If Trapped or Clothes Catch Fire'), findsOneWidget);
     expect(find.text('Emergency Fire Helpline: 101'), findsOneWidget);
+  });
+
+  testWidgets('EvacuationGuideScreen displays safe evacuation steps', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: EvacuationGuideScreen()));
+
+    expect(find.text('Evacuation Guide'), findsOneWidget);
+    expect(find.text('1. Prepare Before Leaving'), findsOneWidget);
+    expect(find.text('2. Choose a Safe Route'), findsOneWidget);
+    expect(find.text('3. Travel Safely & Check In'), findsOneWidget);
+    expect(find.text('Leave Early, Follow Official Routes'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
