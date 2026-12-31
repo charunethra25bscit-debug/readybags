@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme/app_theme.dart';
 
@@ -19,7 +20,48 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
     'Documents',
   ];
 
+  static const String _prefsKey = 'saved_emergency_bag_items';
+
   String _selectedCategory = 'All';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedChecklist();
+  }
+
+  Future<void> _loadSavedChecklist() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedNames = prefs.getStringList(_prefsKey);
+      if (savedNames == null || !mounted) return;
+      final savedSet = savedNames.toSet();
+      setState(() {
+        for (var i = 0; i < _items.length; i++) {
+          _items[i] = _items[i].copyWith(packed: savedSet.contains(_items[i].name));
+        }
+      });
+    } catch (_) {
+      // Ignore storage errors in restricted environments/tests.
+    }
+  }
+
+  Future<void> _saveChecklist() async {
+    final packedNames = _items.where((item) => item.packed).map((item) => item.name).toList();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_prefsKey, packedNames);
+    } catch (_) {
+      // Ignore storage errors in restricted environments/tests.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Saved checklist (${packedNames.length} of ${_items.length} items selected).'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
 
   final List<_BagItem> _items = [
     _BagItem(
@@ -206,6 +248,11 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
       appBar: AppBar(
         title: const Text('Emergency Bag Checklist'),
         actions: [
+          IconButton(
+            tooltip: 'Save checklist',
+            onPressed: _saveChecklist,
+            icon: const Icon(Icons.save_outlined),
+          ),
           IconButton(
             tooltip: 'Reset checklist',
             onPressed: _resetAll,
