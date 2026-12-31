@@ -101,6 +101,52 @@ class FloodSafetyScreen extends StatelessWidget {
                 'Damage to homes, roads, bridges, crops, and blocked emergency access.',
               ],
             ),
+            const SizedBox(height: 20),
+            Text(
+              'Before, During & After a Flood',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Practical precautions to protect people and belongings',
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
+            const _InfoCard(
+              icon: Icons.checklist_outlined,
+              accent: AppTheme.seed,
+              title: 'Before a Flood',
+              bullets: [
+                'Keep an emergency bag, drinking water, and waterproof document pouch ready.',
+                'Move valuables, electronics, and chemicals to upper shelves or higher floors.',
+                'Clear roof gutters and drains, and know your nearest evacuation shelter.',
+                'Learn how to shut off your home\'s main electricity, gas, and water valves.',
+              ],
+            ),
+            const SizedBox(height: 12),
+            const _InfoCard(
+              icon: Icons.directions_run_outlined,
+              accent: AppTheme.warningAmber,
+              title: 'During a Flood',
+              bullets: [
+                'Evacuate immediately to higher ground when advised by local authorities.',
+                'Never walk, swim, or drive through moving or standing floodwater.',
+                'Stay away from downed power lines, electrical outlets, and flooded basements.',
+                'Monitor official radio or mobile alerts and conserve phone battery power.',
+              ],
+            ),
+            const SizedBox(height: 12),
+            const _InfoCard(
+              icon: Icons.cleaning_services_outlined,
+              accent: AppTheme.safeGreen,
+              title: 'After a Flood',
+              bullets: [
+                'Return home only after authorities declare the area safe.',
+                'Document property damage with photos before cleaning for insurance claims.',
+                'Wear boots and gloves while cleaning; disinfect mud-covered surfaces.',
+                'Boil tap water or use bottled water until local supplies are declared safe.',
+              ],
+            ),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(16),

@@ -98,6 +98,9 @@ void main() {
     expect(find.text('Common Causes of Floods'), findsOneWidget);
     expect(find.text('Early Warning Signs'), findsOneWidget);
     expect(find.text('Possible Dangers to Communities'), findsOneWidget);
+    expect(find.text('Before a Flood'), findsOneWidget);
+    expect(find.text('During a Flood'), findsOneWidget);
+    expect(find.text('After a Flood'), findsOneWidget);
     expect(find.text("Turn Around, Don't Drown"), findsOneWidget);
   });
 
