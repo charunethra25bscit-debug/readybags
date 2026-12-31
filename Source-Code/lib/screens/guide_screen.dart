@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import 'documents_screen.dart';
+import 'earthquake_safety_screen.dart';
 import 'emergency_bag_screen.dart';
 import 'family_planner_screen.dart';
 import 'flood_safety_screen.dart';
@@ -237,6 +238,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.water_drop_outlined),
             label: const Text('Flood Safety Information'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const EarthquakeSafetyScreen()),
+              );
+            },
+            icon: const Icon(Icons.public),
+            label: const Text('Earthquake Safety Information'),
           ),
         ],
       ),

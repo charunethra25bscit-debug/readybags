@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
+import 'package:rainwater_calculator/screens/earthquake_safety_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
 import 'package:rainwater_calculator/screens/family_planner_screen.dart';
 import 'package:rainwater_calculator/screens/flood_safety_screen.dart';
@@ -102,6 +103,16 @@ void main() {
     expect(find.text('During a Flood'), findsOneWidget);
     expect(find.text('After a Flood'), findsOneWidget);
     expect(find.text("Turn Around, Don't Drown"), findsOneWidget);
+  });
+
+  testWidgets('EarthquakeSafetyScreen displays causes, effects, and precautions', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: EarthquakeSafetyScreen()));
+
+    expect(find.text('Earthquake Safety'), findsOneWidget);
+    expect(find.text('Causes of Earthquakes'), findsOneWidget);
+    expect(find.text('Effects of Earthquakes'), findsOneWidget);
+    expect(find.text('Important Precautions'), findsOneWidget);
+    expect(find.text('Drop, Cover & Hold On'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
