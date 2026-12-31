@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/screens/login_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
 
 void main() {
@@ -40,5 +41,24 @@ void main() {
     await tester.pump();
 
     expect(find.text('Passwords do not match'), findsOneWidget);
+  });
+
+  testWidgets('LoginScreen displays email and password fields and validates inputs', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+
+    expect(find.text('Welcome Back'), findsOneWidget);
+    expect(find.text('Email Address'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Sign In'), findsNWidgets(2));
+    expect(find.text('Create Account'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextFormField, 'Email Address'), 'invalid-email');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'short');
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
+    await tester.pump();
+
+    expect(find.text('Please enter a valid email address'), findsOneWidget);
+    expect(find.text('Password must be at least 8 characters'), findsOneWidget);
   });
 }

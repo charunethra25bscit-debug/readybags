@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'login_screen.dart';
 import 'register_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -224,6 +225,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
+        IconButton.filledTonal(
+          tooltip: 'Sign In',
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+            );
+          },
+          icon: const Icon(Icons.login),
+        ),
+        const SizedBox(width: 8),
         IconButton.filledTonal(
           tooltip: 'Register',
           onPressed: () {
