@@ -1,15 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_theme.dart';
+import 'emergency_bag_screen.dart';
+
 class GuideScreen extends StatelessWidget {
   const GuideScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Preparedness Guide')),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
         children: [
           Card(
             color: colors.surface,
@@ -38,7 +43,150 @@ class GuideScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              const Icon(Icons.water_drop_outlined, color: Color(0xFF0277BD)),
+              const SizedBox(width: 8),
+              Text(
+                'Food & Drinking Water',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Essential supplies to sustain your household during emergencies',
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          _SupplySectionCard(
+            icon: Icons.water_drop,
+            accent: const Color(0xFF0277BD),
+            title: 'Drinking Water Essentials',
+            bullets: const [
+              'Store at least 4 liters (1 gallon) per person per day for 3 days.',
+              'Keep extra water for hot weather, infants, and medical needs.',
+              'Use sealed, food-grade containers stored in a cool, dark place and rotate every 6 months.',
+              'Keep a backup purification method (boiling, purification tablets, or portable filter).',
+            ],
+          ),
+          const SizedBox(height: 12),
+          _SupplySectionCard(
+            icon: Icons.restaurant,
+            accent: AppTheme.warningAmber,
+            title: 'Emergency Food Supplies',
+            bullets: const [
+              'Pack a 3-day supply of non-perishable, ready-to-eat foods (canned meals, energy bars, nuts, dried fruit, crackers).',
+              'Include a manual can opener, basic utensils, and resealable bags.',
+              'Avoid overly salty foods since they increase thirst and water consumption.',
+              'Account for special needs such as baby formula, dietary restrictions, and pet food.',
+            ],
+          ),
+          const SizedBox(height: 12),
+          _SupplySectionCard(
+            icon: Icons.inventory_2_outlined,
+            accent: AppTheme.safeGreen,
+            title: 'Storage & Safety Tips',
+            bullets: const [
+              'Label all food and water with purchase and expiry dates.',
+              'Store supplies off the floor to protect them from potential floodwater.',
+              'During power outages, consume perishable items first, then shelf-stable rations.',
+            ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const EmergencyBagScreen()),
+              );
+            },
+            icon: const Icon(Icons.checklist),
+            label: const Text('Open Emergency Bag Checklist'),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _SupplySectionCard extends StatelessWidget {
+  const _SupplySectionCard({
+    required this.icon,
+    required this.accent,
+    required this.title,
+    required this.bullets,
+  });
+
+  final IconData icon;
+  final Color accent;
+  final String title;
+  final List<String> bullets;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Card(
+      color: colors.surface,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(icon, color: accent, size: 20),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ...bullets.map(
+              (text) => Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6, right: 8),
+                      child: Container(
+                        width: 5,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        text,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
