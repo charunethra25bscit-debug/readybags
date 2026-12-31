@@ -328,6 +328,8 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 96),
           children: [
             _buildProgressCard(theme, colors, progress, percent, packedCount, totalCount, statusLabel, statusColor),
+            const SizedBox(height: 12),
+            _buildCategoryProgressRow(theme, colors),
             const SizedBox(height: 16),
             SizedBox(
               height: 40,
@@ -406,6 +408,53 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
             }),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryProgressRow(ThemeData theme, ColorScheme colors) {
+    final cats = _categories.where((c) => c != 'All').toList();
+    return SizedBox(
+      height: 62,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: cats.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final cat = cats[index];
+          final catItems = _items.where((item) => item.category == cat).toList();
+          final done = catItems.where((item) => item.packed).length;
+          final pct = catItems.isEmpty ? 0 : ((done / catItems.length) * 100).round();
+          return Container(
+            width: 118,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.6)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  cat,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '$pct% ($done/${catItems.length})',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: pct == 100 ? AppTheme.safeGreen : colors.primary,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
