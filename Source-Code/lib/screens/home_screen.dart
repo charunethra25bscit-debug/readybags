@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'register_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onNavigate});
@@ -223,6 +224,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
+        IconButton.filledTonal(
+          tooltip: 'Register',
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const RegisterScreen()),
+            );
+          },
+          icon: const Icon(Icons.person_add_outlined),
+        ),
+        const SizedBox(width: 8),
         FilledButton.tonalIcon(
           onPressed: () => _showEmergencyContacts(context),
           style: FilledButton.styleFrom(

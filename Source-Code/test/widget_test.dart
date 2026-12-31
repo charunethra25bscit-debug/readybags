@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/screens/register_screen.dart';
 
 void main() {
   testWidgets('Disaster Management homepage renders welcome, navigation, and preparedness info', (tester) async {
@@ -16,5 +18,27 @@ void main() {
     expect(find.text('Alerts'), findsOneWidget);
     expect(find.text('Shelters'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);
+  });
+
+  testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: RegisterScreen()));
+
+    expect(find.text('Full Name'), findsOneWidget);
+    expect(find.text('Email Address'), findsOneWidget);
+    expect(find.text('Phone Number'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Confirm Password'), findsOneWidget);
+    expect(find.text('Create Account'), findsNWidgets(2));
+
+    await tester.enterText(find.widgetWithText(TextFormField, 'Full Name'), 'Asha Nair');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Email Address'), 'asha@example.com');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Phone Number'), '9876543210');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'SafePass1');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Confirm Password'), 'Different1');
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Create Account'));
+    await tester.pump();
+
+    expect(find.text('Passwords do not match'), findsOneWidget);
   });
 }
