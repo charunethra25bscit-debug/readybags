@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
+import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
 import 'package:rainwater_calculator/screens/guide_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
@@ -62,6 +63,17 @@ void main() {
     expect(find.text('Tools & Protection'), findsOneWidget);
     expect(find.text('Maintaining Your Medical Kit'), findsOneWidget);
     expect(find.text('Open Emergency Bag Checklist'), findsOneWidget);
+    expect(find.text('Open Important Documents Checklist'), findsOneWidget);
+  });
+
+  testWidgets('ImportantDocumentsScreen displays identity, insurance, and medical record checklists', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ImportantDocumentsScreen()));
+
+    expect(find.text('Important Documents'), findsOneWidget);
+    expect(find.text('Document Readiness'), findsOneWidget);
+    expect(find.text('Government Photo ID'), findsOneWidget);
+    expect(find.text('Health Insurance Policy'), findsOneWidget);
+    expect(find.text('Prescriptions & Allergy List'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {

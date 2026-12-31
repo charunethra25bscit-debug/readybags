@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'documents_screen.dart';
 import 'emergency_bag_screen.dart';
 
 class GuideScreen extends StatelessWidget {
@@ -165,6 +166,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.checklist),
             label: const Text('Open Emergency Bag Checklist'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ImportantDocumentsScreen()),
+              );
+            },
+            icon: const Icon(Icons.description_outlined),
+            label: const Text('Open Important Documents Checklist'),
           ),
         ],
       ),
