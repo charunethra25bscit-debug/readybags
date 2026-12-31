@@ -239,15 +239,33 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
     final remaining = _items.where((i) => !i.packed).toList();
     final pct = _items.isEmpty ? 0 : ((packed.length / _items.length) * 100).round();
 
+    final status = pct == 100
+        ? 'Ready to Go'
+        : pct >= 50
+            ? 'Almost Ready'
+            : 'Needs Packing';
+    final now = DateTime.now();
+    final dateStr = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+
     final buffer = StringBuffer()
       ..writeln('SAFEGUARD — EMERGENCY BAG CHECKLIST')
-      ..writeln('Progress: ${packed.length}/${_items.length} ($pct%)')
+      ..writeln('========================================')
+      ..writeln('PREPARATION DETAILS:')
+      ..writeln('  Date Generated : $dateStr')
+      ..writeln('  Readiness      : $status ($pct%)')
+      ..writeln('  Completed      : ${packed.length} of ${_items.length}')
+      ..writeln('  Missing        : ${remaining.length}')
+      ..writeln('  Reminder       : Review supplies every 6 months & rotate water/medicines.')
       ..writeln('----------------------------------------')
       ..writeln('COMPLETED ITEMS:')
-      ..writeln(packed.isEmpty ? '  None yet' : packed.map((i) => '  [x] ${i.name} (${i.category})').join('\n'))
+      ..writeln(packed.isEmpty
+          ? '  None yet'
+          : packed.map((i) => '  [x] ${i.name} (${i.category})\n      ${i.detail}').join('\n'))
       ..writeln('')
-      ..writeln('REMAINING ITEMS:')
-      ..writeln(remaining.isEmpty ? '  All packed!' : remaining.map((i) => '  [ ] ${i.name} (${i.category})').join('\n'));
+      ..writeln('MISSING SUPPLIES:')
+      ..writeln(remaining.isEmpty
+          ? '  All essential items packed!'
+          : remaining.map((i) => '  [ ] ${i.name} (${i.category})\n      ${i.detail}').join('\n'));
     final exportText = buffer.toString();
 
     showModalBottomSheet<void>(
