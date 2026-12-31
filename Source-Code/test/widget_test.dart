@@ -111,7 +111,9 @@ void main() {
     expect(find.text('Earthquake Safety'), findsOneWidget);
     expect(find.text('Causes of Earthquakes'), findsOneWidget);
     expect(find.text('Effects of Earthquakes'), findsOneWidget);
-    expect(find.text('Important Precautions'), findsOneWidget);
+    expect(find.text('Before an Earthquake'), findsOneWidget);
+    expect(find.text('During an Earthquake'), findsOneWidget);
+    expect(find.text('After an Earthquake'), findsOneWidget);
     expect(find.text('Drop, Cover & Hold On'), findsOneWidget);
   });
 
