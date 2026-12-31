@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -233,6 +234,87 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
     detailController.dispose();
   }
 
+  void _showPdfExportSheet() {
+    final packed = _items.where((i) => i.packed).toList();
+    final remaining = _items.where((i) => !i.packed).toList();
+    final pct = _items.isEmpty ? 0 : ((packed.length / _items.length) * 100).round();
+
+    final buffer = StringBuffer()
+      ..writeln('SAFEGUARD — EMERGENCY BAG CHECKLIST')
+      ..writeln('Progress: ${packed.length}/${_items.length} ($pct%)')
+      ..writeln('----------------------------------------')
+      ..writeln('COMPLETED ITEMS:')
+      ..writeln(packed.isEmpty ? '  None yet' : packed.map((i) => '  [x] ${i.name} (${i.category})').join('\n'))
+      ..writeln('')
+      ..writeln('REMAINING ITEMS:')
+      ..writeln(remaining.isEmpty ? '  All packed!' : remaining.map((i) => '  [ ] ${i.name} (${i.category})').join('\n'));
+    final exportText = buffer.toString();
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) {
+        final theme = Theme.of(sheetContext);
+        final colors = theme.colorScheme;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.picture_as_pdf_outlined, color: AppTheme.alertRed),
+                    const SizedBox(width: 10),
+                    Text(
+                      'Export Checklist (PDF)',
+                      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  constraints: const BoxConstraints(maxHeight: 280),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Text(
+                      exportText,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontFamily: 'monospace',
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: exportText));
+                    Navigator.of(sheetContext).pop();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Printable checklist copied. Paste or print to PDF.'),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.download_outlined),
+                  label: const Text('Copy / Save as PDF'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _resetAll() {
     setState(() {
       for (var i = 0; i < _items.length; i++) {
@@ -267,6 +349,11 @@ class _EmergencyBagScreenState extends State<EmergencyBagScreen> {
       appBar: AppBar(
         title: const Text('Emergency Bag Checklist'),
         actions: [
+          IconButton(
+            tooltip: 'Download PDF checklist',
+            onPressed: _showPdfExportSheet,
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+          ),
           IconButton(
             tooltip: 'Save checklist',
             onPressed: _saveChecklist,
