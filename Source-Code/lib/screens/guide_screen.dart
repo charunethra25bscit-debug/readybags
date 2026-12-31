@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'cyclone_safety_screen.dart';
 import 'documents_screen.dart';
 import 'earthquake_safety_screen.dart';
 import 'emergency_bag_screen.dart';
@@ -248,6 +249,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.public),
             label: const Text('Earthquake Safety Information'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const CycloneSafetyScreen()),
+              );
+            },
+            icon: const Icon(Icons.cyclone),
+            label: const Text('Cyclone Safety Information'),
           ),
         ],
       ),

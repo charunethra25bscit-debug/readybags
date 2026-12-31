@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/screens/cyclone_safety_screen.dart';
 import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/earthquake_safety_screen.dart';
@@ -115,6 +116,16 @@ void main() {
     expect(find.text('During an Earthquake'), findsOneWidget);
     expect(find.text('After an Earthquake'), findsOneWidget);
     expect(find.text('Drop, Cover & Hold On'), findsOneWidget);
+  });
+
+  testWidgets('CycloneSafetyScreen displays warnings, preparation, and risks', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CycloneSafetyScreen()));
+
+    expect(find.text('Cyclone Safety'), findsOneWidget);
+    expect(find.text('Cyclone Warnings & Signs'), findsOneWidget);
+    expect(find.text('Preparation Methods'), findsOneWidget);
+    expect(find.text('Possible Risks & Hazards'), findsOneWidget);
+    expect(find.text('Stay Indoors & Away from Windows'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
