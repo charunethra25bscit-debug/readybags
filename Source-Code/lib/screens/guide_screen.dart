@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 import 'documents_screen.dart';
 import 'emergency_bag_screen.dart';
 import 'family_planner_screen.dart';
+import 'flood_safety_screen.dart';
 
 class GuideScreen extends StatelessWidget {
   const GuideScreen({super.key});
@@ -226,6 +227,16 @@ class GuideScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.family_restroom_outlined),
             label: const Text('Open Family Bag Planner'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const FloodSafetyScreen()),
+              );
+            },
+            icon: const Icon(Icons.water_drop_outlined),
+            label: const Text('Flood Safety Information'),
           ),
         ],
       ),

@@ -6,6 +6,7 @@ import 'package:rainwater_calculator/screens/dashboard_screen.dart';
 import 'package:rainwater_calculator/screens/documents_screen.dart';
 import 'package:rainwater_calculator/screens/emergency_bag_screen.dart';
 import 'package:rainwater_calculator/screens/family_planner_screen.dart';
+import 'package:rainwater_calculator/screens/flood_safety_screen.dart';
 import 'package:rainwater_calculator/screens/guide_screen.dart';
 import 'package:rainwater_calculator/screens/login_screen.dart';
 import 'package:rainwater_calculator/screens/register_screen.dart';
@@ -88,6 +89,16 @@ void main() {
     expect(find.text('36L'), findsOneWidget);
     expect(find.text('27'), findsOneWidget);
     expect(find.text("Children's Needs (1)"), findsOneWidget);
+  });
+
+  testWidgets('FloodSafetyScreen displays causes, warning signs, and community dangers', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: FloodSafetyScreen()));
+
+    expect(find.text('Flood Safety Information'), findsOneWidget);
+    expect(find.text('Common Causes of Floods'), findsOneWidget);
+    expect(find.text('Early Warning Signs'), findsOneWidget);
+    expect(find.text('Possible Dangers to Communities'), findsOneWidget);
+    expect(find.text("Turn Around, Don't Drown"), findsOneWidget);
   });
 
   testWidgets('RegisterScreen displays all 5 fields and validates mismatched passwords', (tester) async {
